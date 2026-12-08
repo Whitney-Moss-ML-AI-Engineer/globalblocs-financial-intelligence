@@ -1,0 +1,14 @@
+{
+  "name":"globalblocs-investment-desktop","version":"0.1.0","private":true,
+  "description":"GlobalBLOCS Investment Intelligence desktop application","main":"src/main.js",
+  "scripts":{"start":"electron .","dev":"cross-env GB_API_URL=http://127.0.0.1:8765 electron .","build:backend":"powershell -ExecutionPolicy Bypass -File scripts/build-backend.ps1","dist:win":"electron-builder --win nsis --x64","dist:dir":"electron-builder --dir"},
+  "devDependencies":{"cross-env":"^7.0.3","electron":"^35.0.0","electron-builder":"^26.0.0"},
+  "build":{
+    "appId":"com.globalblocs.investment","productName":"GlobalBLOCS Investment Intelligence",
+    "directories":{"output":"release","buildResources":"build"},
+    "files":["src/**/*","package.json"],
+    "extraResources":[{"from":"backend-dist/gb-investment-api.exe","to":"backend/gb-investment-api.exe"}],
+    "win":{"target":[{"target":"nsis","arch":["x64"]}],"artifactName":"GlobalBLOCS-Investment-Setup-${arch}.${ext}"},
+    "nsis":{"oneClick":false,"allowToChangeInstallationDirectory":true,"perMachine":false,"createDesktopShortcut":true,"createStartMenuShortcut":true,"shortcutName":"GlobalBLOCS Investment Intelligence","uninstallDisplayName":"GlobalBLOCS Investment Intelligence","license":"LICENSE.txt"}
+  }
+}
