@@ -1,0 +1,9 @@
+GlobalBLOCS Investment Intelligence — Evaluation License
+
+Copyright (c) 2026 GlobalBLOCS / Heavy Duty Security Company, LLC.
+
+This evaluation build is for development and testing. It is not investment, tax, or legal advice. Investments can lose value; model outputs are estimates and no return is guaranteed.
+
+This build is read-only and does not submit, modify, or cancel brokerage orders. Do not enter brokerage passwords, API secrets, or other credentials into this application.
+
+Use is subject to applicable project licenses and agreements supplied by the project owner.
