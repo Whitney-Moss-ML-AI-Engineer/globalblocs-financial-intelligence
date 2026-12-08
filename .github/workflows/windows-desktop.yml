@@ -1,0 +1,41 @@
+name: Windows desktop installer
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - "desktop/windows/**"
+      - ".github/workflows/windows-desktop.yml"
+
+jobs:
+  build-installer:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: npm
+          cache-dependency-path: desktop/windows/package-lock.json
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install desktop dependencies
+        working-directory: desktop/windows
+        run: npm install
+      - name: Package local Python API
+        working-directory: desktop/windows
+        shell: pwsh
+        run: ./scripts/build-backend.ps1
+      - name: Build NSIS installer
+        working-directory: desktop/windows
+        run: npm run dist:win
+      - name: Upload installer artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: GlobalBLOCS-Windows-Installer
+          path: desktop/windows/release/*.exe
+          if-no-files-found: error
