@@ -1,0 +1,505 @@
+version: "1.0"
+purpose: "Initial official-institution registry for GlobalBLOCS World Central Bank Intelligence"
+registry_status: "starter_registry_not_exhaustive"
+design_principles:
+  official_source_first: true
+  preserve_native_definitions: true
+  preserve_native_units: true
+  retain_source_vintages: true
+  missing_data_is_not_zero: true
+  validate_urls_and_reporting_scope_before_production: true
+institution_roles:
+  - monetary_policy
+  - currency_issuance
+  - reserve_management
+  - payment_systems
+  - banking_supervision
+  - financial_stability
+  - lender_of_last_resort
+international_sources:
+  - id: bis
+    name: Bank for International Settlements
+    url: https://www.bis.org/
+    data_url: https://www.bis.org/statistics/
+    role: cross_border_comparison
+  - id: imf
+    name: International Monetary Fund
+    url: https://www.imf.org/
+    data_url: https://data.imf.org/
+    role: international_monetary_and_financial_statistics
+  - id: ecb
+    name: European Central Bank
+    url: https://www.ecb.europa.eu/
+    data_url: https://data.ecb.europa.eu/
+    role: euro_area_monetary_and_financial_statistics
+  - id: fsb
+    name: Financial Stability Board
+    url: https://www.fsb.org/
+    role: financial_stability_and_regulatory_coordination
+  - id: bcbs
+    name: Basel Committee on Banking Supervision
+    url: https://www.bis.org/bcbs/
+    role: international_prudential_standards
+institutions:
+  - id: US_FED
+    jurisdiction_iso2: US
+    name: Federal Reserve System
+    short_name: Federal Reserve
+    region: North America
+    url: https://www.federalreserve.gov/
+    statistics_url: https://www.federalreserve.gov/data.htm
+    currency: USD
+    monetary_area: United States
+    reporting_notes: "Bank supervision is shared with other U.S. agencies."
+  - id: CA_BOC
+    jurisdiction_iso2: CA
+    name: Bank of Canada
+    region: North America
+    url: https://www.bankofcanada.ca/
+    statistics_url: https://www.bankofcanada.ca/rates/
+    currency: CAD
+    monetary_area: Canada
+  - id: MX_BANXICO
+    jurisdiction_iso2: MX
+    name: Banco de México
+    region: North America
+    url: https://www.banxico.org.mx/
+    statistics_url: https://www.banxico.org.mx/SieInternet/
+    currency: MXN
+    monetary_area: Mexico
+  - id: BS_CBB
+    jurisdiction_iso2: BS
+    name: Central Bank of The Bahamas
+    region: Caribbean
+    url: https://www.centralbankbahamas.com/
+    currency: BSD
+    monetary_area: The Bahamas
+  - id: BB_CBB
+    jurisdiction_iso2: BB
+    name: Central Bank of Barbados
+    region: Caribbean
+    url: https://www.centralbank.org.bb/
+    currency: BBD
+    monetary_area: Barbados
+  - id: JM_BOJ
+    jurisdiction_iso2: JM
+    name: Bank of Jamaica
+    region: Caribbean
+    url: https://boj.org.jm/
+    currency: JMD
+    monetary_area: Jamaica
+  - id: TT_CBTT
+    jurisdiction_iso2: TT
+    name: Central Bank of Trinidad and Tobago
+    region: Caribbean
+    url: https://www.central-bank.org.tt/
+    currency: TTD
+    monetary_area: Trinidad and Tobago
+  - id: EC_ECCB
+    jurisdiction_iso2: AG
+    name: Eastern Caribbean Central Bank
+    region: Caribbean
+    url: https://www.eccb-centralbank.org/
+    currency: XCD
+    monetary_area: Eastern Caribbean Currency Union
+    reporting_notes: "Regional monetary authority serving multiple member jurisdictions; model memberships separately."
+  - id: BR_BCB
+    jurisdiction_iso2: BR
+    name: Banco Central do Brasil
+    region: South America
+    url: https://www.bcb.gov.br/
+    statistics_url: https://www.bcb.gov.br/en/statistics
+    currency: BRL
+    monetary_area: Brazil
+  - id: AR_BCRA
+    jurisdiction_iso2: AR
+    name: Banco Central de la República Argentina
+    region: South America
+    url: https://www.bcra.gob.ar/
+    currency: ARS
+    monetary_area: Argentina
+  - id: CL_BCC
+    jurisdiction_iso2: CL
+    name: Banco Central de Chile
+    region: South America
+    url: https://www.bcentral.cl/
+    currency: CLP
+    monetary_area: Chile
+  - id: CO_BANREP
+    jurisdiction_iso2: CO
+    name: Banco de la República
+    region: South America
+    url: https://www.banrep.gov.co/
+    currency: COP
+    monetary_area: Colombia
+  - id: PE_BCRP
+    jurisdiction_iso2: PE
+    name: Banco Central de Reserva del Perú
+    region: South America
+    url: https://www.bcrp.gob.pe/
+    currency: PEN
+    monetary_area: Peru
+  - id: UY_BCU
+    jurisdiction_iso2: UY
+    name: Banco Central del Uruguay
+    region: South America
+    url: https://www.bcu.gub.uy/
+    currency: UYU
+    monetary_area: Uruguay
+  - id: EU_ECB
+    jurisdiction_iso2: EU
+    name: European Central Bank
+    region: Europe
+    url: https://www.ecb.europa.eu/
+    statistics_url: https://data.ecb.europa.eu/
+    currency: EUR
+    monetary_area: Euro area
+    reporting_notes: "Regional central bank; national euro-area central banks remain separate institutions."
+  - id: GB_BOE
+    jurisdiction_iso2: GB
+    name: Bank of England
+    region: Europe
+    url: https://www.bankofengland.co.uk/
+    statistics_url: https://www.bankofengland.co.uk/boeapps/database/
+    currency: GBP
+    monetary_area: United Kingdom
+  - id: CH_SNB
+    jurisdiction_iso2: CH
+    name: Swiss National Bank
+    region: Europe
+    url: https://www.snb.ch/
+    currency: CHF
+    monetary_area: Switzerland
+  - id: NO_NORGES
+    jurisdiction_iso2: NO
+    name: Norges Bank
+    region: Europe
+    url: https://www.norges-bank.no/
+    currency: NOK
+    monetary_area: Norway
+  - id: SE_RIKSBANK
+    jurisdiction_iso2: SE
+    name: Sveriges Riksbank
+    region: Europe
+    url: https://www.riksbank.se/
+    currency: SEK
+    monetary_area: Sweden
+  - id: DK_NATIONALBANK
+    jurisdiction_iso2: DK
+    name: Danmarks Nationalbank
+    region: Europe
+    url: https://www.nationalbanken.dk/
+    currency: DKK
+    monetary_area: Denmark
+  - id: PL_NBP
+    jurisdiction_iso2: PL
+    name: Narodowy Bank Polski
+    region: Europe
+    url: https://nbp.pl/
+    currency: PLN
+    monetary_area: Poland
+  - id: CZ_CNB
+    jurisdiction_iso2: CZ
+    name: Czech National Bank
+    region: Europe
+    url: https://www.cnb.cz/
+    currency: CZK
+    monetary_area: Czechia
+  - id: TR_CBRT
+    jurisdiction_iso2: TR
+    name: Central Bank of the Republic of Türkiye
+    region: Europe and West Asia
+    url: https://www.tcmb.gov.tr/
+    currency: TRY
+    monetary_area: Türkiye
+  - id: RU_CBR
+    jurisdiction_iso2: RU
+    name: Bank of Russia
+    region: Europe and Asia
+    url: https://www.cbr.ru/
+    currency: RUB
+    monetary_area: Russia
+  - id: ZA_SARB
+    jurisdiction_iso2: ZA
+    name: South African Reserve Bank
+    region: Africa
+    url: https://www.resbank.co.za/
+    currency: ZAR
+    monetary_area: South Africa
+  - id: NG_CBN
+    jurisdiction_iso2: NG
+    name: Central Bank of Nigeria
+    region: Africa
+    url: https://www.cbn.gov.ng/
+    currency: NGN
+    monetary_area: Nigeria
+  - id: EG_CBE
+    jurisdiction_iso2: EG
+    name: Central Bank of Egypt
+    region: Africa
+    url: https://www.cbe.org.eg/
+    currency: EGP
+    monetary_area: Egypt
+  - id: KE_CBK
+    jurisdiction_iso2: KE
+    name: Central Bank of Kenya
+    region: Africa
+    url: https://www.centralbank.go.ke/
+    currency: KES
+    monetary_area: Kenya
+  - id: GH_BOG
+    jurisdiction_iso2: GH
+    name: Bank of Ghana
+    region: Africa
+    url: https://www.bog.gov.gh/
+    currency: GHS
+    monetary_area: Ghana
+  - id: MA_BAM
+    jurisdiction_iso2: MA
+    name: Bank Al-Maghrib
+    region: Africa
+    url: https://www.bkam.ma/
+    currency: MAD
+    monetary_area: Morocco
+  - id: WAEMU_BCEAO
+    jurisdiction_iso2: SN
+    name: Central Bank of West African States
+    short_name: BCEAO
+    region: Africa
+    url: https://www.bceao.int/
+    currency: XOF
+    monetary_area: West African Economic and Monetary Union
+    reporting_notes: "Regional monetary authority; add all member-jurisdiction relationships."
+  - id: CEMAC_BEAC
+    jurisdiction_iso2: CM
+    name: Bank of Central African States
+    short_name: BEAC
+    region: Africa
+    url: https://www.beac.int/
+    currency: XAF
+    monetary_area: Central African Economic and Monetary Community
+    reporting_notes: "Regional monetary authority; add all member-jurisdiction relationships."
+  - id: IN_RBI
+    jurisdiction_iso2: IN
+    name: Reserve Bank of India
+    region: South Asia
+    url: https://www.rbi.org.in/
+    statistics_url: https://dbie.rbi.org.in/
+    currency: INR
+    monetary_area: India
+  - id: PK_SBP
+    jurisdiction_iso2: PK
+    name: State Bank of Pakistan
+    region: South Asia
+    url: https://www.sbp.org.pk/
+    currency: PKR
+    monetary_area: Pakistan
+  - id: BD_BB
+    jurisdiction_iso2: BD
+    name: Bangladesh Bank
+    region: South Asia
+    url: https://www.bb.org.bd/
+    currency: BDT
+    monetary_area: Bangladesh
+  - id: CN_PBOC
+    jurisdiction_iso2: CN
+    name: People's Bank of China
+    region: East Asia
+    url: http://www.pbc.gov.cn/
+    currency: CNY
+    monetary_area: China
+  - id: JP_BOJ
+    jurisdiction_iso2: JP
+    name: Bank of Japan
+    region: East Asia
+    url: https://www.boj.or.jp/en/
+    statistics_url: https://www.stat-search.boj.or.jp/
+    currency: JPY
+    monetary_area: Japan
+  - id: KR_BOK
+    jurisdiction_iso2: KR
+    name: Bank of Korea
+    region: East Asia
+    url: https://www.bok.or.kr/eng/
+    currency: KRW
+    monetary_area: South Korea
+  - id: HK_HKMA
+    jurisdiction_iso2: HK
+    name: Hong Kong Monetary Authority
+    region: East Asia
+    url: https://www.hkma.gov.hk/
+    currency: HKD
+    monetary_area: Hong Kong
+  - id: TW_CBC
+    jurisdiction_iso2: TW
+    name: Central Bank of the Republic of China (Taiwan)
+    region: East Asia
+    url: https://www.cbc.gov.tw/en/
+    currency: TWD
+    monetary_area: Taiwan
+  - id: SG_MAS
+    jurisdiction_iso2: SG
+    name: Monetary Authority of Singapore
+    region: Southeast Asia
+    url: https://www.mas.gov.sg/
+    currency: SGD
+    monetary_area: Singapore
+    reporting_notes: "Integrated central-bank and financial-regulator model; exchange-rate-centered monetary framework."
+  - id: ID_BI
+    jurisdiction_iso2: ID
+    name: Bank Indonesia
+    region: Southeast Asia
+    url: https://www.bi.go.id/en/
+    currency: IDR
+    monetary_area: Indonesia
+  - id: MY_BNM
+    jurisdiction_iso2: MY
+    name: Bank Negara Malaysia
+    region: Southeast Asia
+    url: https://www.bnm.gov.my/
+    currency: MYR
+    monetary_area: Malaysia
+  - id: TH_BOT
+    jurisdiction_iso2: TH
+    name: Bank of Thailand
+    region: Southeast Asia
+    url: https://www.bot.or.th/en/home.html
+    currency: THB
+    monetary_area: Thailand
+  - id: PH_BSP
+    jurisdiction_iso2: PH
+    name: Bangko Sentral ng Pilipinas
+    region: Southeast Asia
+    url: https://www.bsp.gov.ph/
+    currency: PHP
+    monetary_area: Philippines
+  - id: VN_SBV
+    jurisdiction_iso2: VN
+    name: State Bank of Vietnam
+    region: Southeast Asia
+    url: https://www.sbv.gov.vn/
+    currency: VND
+    monetary_area: Vietnam
+  - id: AU_RBA
+    jurisdiction_iso2: AU
+    name: Reserve Bank of Australia
+    region: Oceania
+    url: https://www.rba.gov.au/
+    statistics_url: https://www.rba.gov.au/statistics/
+    currency: AUD
+    monetary_area: Australia
+  - id: NZ_RBNZ
+    jurisdiction_iso2: NZ
+    name: Reserve Bank of New Zealand
+    region: Oceania
+    url: https://www.rbnz.govt.nz/
+    currency: NZD
+    monetary_area: New Zealand
+  - id: SA_SAMA
+    jurisdiction_iso2: SA
+    name: Saudi Central Bank
+    region: Middle East
+    url: https://www.sama.gov.sa/en-US/
+    currency: SAR
+    monetary_area: Saudi Arabia
+  - id: AE_CBUAE
+    jurisdiction_iso2: AE
+    name: Central Bank of the United Arab Emirates
+    region: Middle East
+    url: https://www.centralbank.ae/en/
+    currency: AED
+    monetary_area: United Arab Emirates
+  - id: QA_QCB
+    jurisdiction_iso2: QA
+    name: Qatar Central Bank
+    region: Middle East
+    url: https://www.qcb.gov.qa/
+    currency: QAR
+    monetary_area: Qatar
+  - id: KW_CBK
+    jurisdiction_iso2: KW
+    name: Central Bank of Kuwait
+    region: Middle East
+    url: https://www.cbk.gov.kw/
+    currency: KWD
+    monetary_area: Kuwait
+  - id: BH_CBB
+    jurisdiction_iso2: BH
+    name: Central Bank of Bahrain
+    region: Middle East
+    url: https://www.cbb.gov.bh/
+    currency: BHD
+    monetary_area: Bahrain
+  - id: IL_BOI
+    jurisdiction_iso2: IL
+    name: Bank of Israel
+    region: Middle East
+    url: https://www.boi.org.il/
+    currency: ILS
+    monetary_area: Israel
+  - id: JO_CBJ
+    jurisdiction_iso2: JO
+    name: Central Bank of Jordan
+    region: Middle East
+    url: https://www.cbj.gov.jo/
+    currency: JOD
+    monetary_area: Jordan
+  - id: LB_BDL
+    jurisdiction_iso2: LB
+    name: Banque du Liban
+    region: Middle East
+    url: https://www.bdl.gov.lb/
+    currency: LBP
+    monetary_area: Lebanon
+  - id: IR_CBI
+    jurisdiction_iso2: IR
+    name: Central Bank of the Islamic Republic of Iran
+    region: Middle East
+    url: https://www.cbi.ir/
+    currency: IRR
+    monetary_area: Iran
+data_products:
+  - id: policy_rate
+    description: Official policy target or key rate; preserve instrument name and effective date.
+    preferred_frequency: event_driven
+    unit: percent_per_annum
+  - id: monetary_aggregate
+    description: Nationally defined monetary aggregates such as monetary base, M1, M2, M3.
+    preferred_frequency: monthly
+    unit: native_currency
+  - id: balance_sheet
+    description: Assets and liabilities by original reporting category.
+    preferred_frequency: weekly_or_monthly
+    unit: native_currency
+  - id: foreign_reserves
+    description: Reserve assets with component and valuation details where published.
+    preferred_frequency: monthly
+    unit: native_currency_or_usd_as_reported
+  - id: gold_reserves
+    description: Official monetary gold quantity and reported valuation.
+    preferred_frequency: monthly_or_quarterly
+    unit: native_unit_and_reported_value
+  - id: liquidity_operation
+    description: Repo, reverse repo, standing facilities, emergency and other liquidity operations.
+    preferred_frequency: event_driven_or_monthly
+    unit: native_currency
+  - id: financial_stability
+    description: Systemic risk, stress tests, bank capital, liquidity, asset quality and stability indicators.
+    preferred_frequency: quarterly_or_annual
+    unit: native_definition
+  - id: payment_system
+    description: RTGS, settlement, clearing, payment volumes and values.
+    preferred_frequency: monthly_or_annual
+    unit: native_definition
+  - id: publication
+    description: Statements, minutes, reports, forecasts, working papers and annual reports.
+    preferred_frequency: event_driven
+    unit: document
+availability_states:
+  - available
+  - partial
+  - not_published
+  - licensed_required
+  - restricted
+  - discontinued
+  - not_yet_assessed
