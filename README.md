@@ -147,3 +147,17 @@ The collector discovers public HTML tables and linked PDFs, preserves source URL
 - Unit tests: `tests/test_payments_cbdc_etl.py`
 
 The collector captures public source observations, HTML tables, discovered links, source hashes, retrieval timestamps, HTTP metadata, CSV/JSONL outputs, and an optional SQLite store. It is an initial generic collector, not yet a verified full crawl of every CBDC jurisdiction or a source-specific Federal Register/OFAC/Congress.gov API ingestion. See the ETL guide for the implementation boundary and next production steps. The sanctions model is a compliance-review screening framework, not legal advice or a sanctions-evasion tool.
+
+
+## World Central Bank Intelligence
+
+The dedicated central-bank domain adds an initial institution registry, relational data model, source-coverage tracking, and ingestion specifications:
+
+- `configs/world_central_banks.yaml` — initial worldwide registry of national and regional monetary authorities, international benchmark sources, and target data products
+- `database/migrations/004_world_central_bank_intelligence.sql` — PostgreSQL schema for institutions, monetary-union memberships, policy decisions, rates, balance sheets, monetary aggregates, reserves, liquidity operations, publications, forecasts, and source coverage
+- `docs/12_global_markets/WORLD_CENTRAL_BANK_INTELLIGENCE.md` — domain architecture, data definitions, analytical methods, quality controls, and dashboard modules
+- `docs/12_global_markets/CENTRAL_BANK_INGESTION_MATRIX.md` — source-to-data-product ingestion plan and adapter contract
+
+The registry is an initial starter inventory, not an exhaustive or fully verified census. Validate institutional names, official URLs, jurisdiction relationships, publication coverage, and API terms before production ingestion. Regional monetary authorities must be modeled as serving multiple jurisdictions where applicable. National definitions and units are preserved; BIS and IMF are comparison and validation sources, not silent replacements for national records. Missing data is never interpreted as zero.
+
+Apply migrations in sequence: migration 004 depends on the jurisdiction and market-regulatory foundation in migration 002 and the core metadata/period tables.
