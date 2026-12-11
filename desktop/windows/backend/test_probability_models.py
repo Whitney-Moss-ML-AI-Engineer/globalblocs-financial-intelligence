@@ -23,3 +23,7 @@ def test_invalid_probability_rejected():
 def test_cauchy_moments_undefined():
     r=evaluate_distribution("cauchy",[],x_values=[0])
     assert math.isnan(r["mean"]) and math.isnan(r["variance"])
+
+def test_discrete_scale_parameter_rejected():
+    with pytest.raises(ValueError):
+        evaluate_distribution("binom",[5,.5],scale=2,x_values=[2])
