@@ -61,6 +61,16 @@ ipcMain.handle("gb:daily-brief", async () => {
   if (!response.ok) throw new Error("Daily brief service error");
   return response.json();
 });
+ipcMain.handle("gb:distribution-catalog", async () => {
+  const response = await fetch(new URL("/api/v1/probability-distributions/catalog", api));
+  if (!response.ok) throw new Error("Distribution catalog service error");
+  return response.json();
+});
+ipcMain.handle("gb:distribution-evaluate", async (_event, payload) => {
+  const response = await fetch(new URL("/api/v1/probability-distributions/evaluate", api), { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) });
+  if (!response.ok) throw new Error("Distribution evaluation error");
+  return response.json();
+});
 ipcMain.handle("gb:dashboard", async () => {
   const response = await fetch(new URL("/api/v1/dashboard", api));
   if (!response.ok) throw new Error("Local research service error");
