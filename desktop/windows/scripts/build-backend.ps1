@@ -6,7 +6,7 @@ py -3.11 -m venv (Join-Path $Root ".venv-build")
 $Python = Join-Path $Root ".venv-build\Scripts\python.exe"
 & $Python -m pip install --upgrade pip
 & $Python -m pip install -r (Join-Path $Backend "requirements.txt")
-& $Python -m pytest (Join-Path $Backend "test_risk.py")
+& $Python -m pytest (Join-Path $Backend "test_risk.py") (Join-Path $Backend "test_expected_return.py")
 if (Test-Path $Dist) { Remove-Item $Dist -Recurse -Force }
 New-Item -ItemType Directory -Path $Dist | Out-Null
 Push-Location $Backend
