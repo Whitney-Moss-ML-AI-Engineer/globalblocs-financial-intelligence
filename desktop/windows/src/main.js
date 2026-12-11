@@ -61,6 +61,16 @@ ipcMain.handle("gb:daily-brief", async () => {
   if (!response.ok) throw new Error("Daily brief service error");
   return response.json();
 });
+ipcMain.handle("gb:bayesian-return", async (_event, payload) => {
+  const response = await fetch(new URL("/api/v1/bayesian/return-update", api), { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) });
+  if (!response.ok) throw new Error("Bayesian return update error");
+  return response.json();
+});
+ipcMain.handle("gb:bayesian-event", async (_event, payload) => {
+  const response = await fetch(new URL("/api/v1/bayesian/beta-binomial", api), { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) });
+  if (!response.ok) throw new Error("Bayesian event update error");
+  return response.json();
+});
 ipcMain.handle("gb:distribution-catalog", async () => {
   const response = await fetch(new URL("/api/v1/probability-distributions/catalog", api));
   if (!response.ok) throw new Error("Distribution catalog service error");
