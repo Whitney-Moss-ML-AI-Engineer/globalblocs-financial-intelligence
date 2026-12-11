@@ -54,3 +54,7 @@ Generate a daily digest only after fresh source data passes timestamp, coverage 
 The Windows dashboard includes a SciPy probability distribution lab for 17 discrete and continuous distributions, with PMF/PDF, CDF and PPF evaluation, plus learning links. It also displays the supplied mathematical model catalog (20 named entries) and statistical model catalog (24 named entries). See PROBABILITY_DISTRIBUTIONS_AND_MODELING_LAB.md for model descriptions, investment applications, parameterization and validation requirements.
 
 API: GET /api/v1/probability-distributions/catalog and POST /api/v1/probability-distributions/evaluate.
+
+
+## Bayesian investment intelligence
+Bayesian inference is implemented as a dedicated dashboard workbench and documented in BAYESIAN_INVESTMENT_INTELLIGENCE.md. First-stage APIs: POST /api/v1/bayesian/beta-binomial and POST /api/v1/bayesian/return-update. Includes Beta-Binomial event-probability updating and a Normal-Inverse-Gamma return posterior/predictive model, with prior parameters, evidence counts/return samples, credible intervals and probability of exceeding a hurdle. This is an IID Gaussian baseline; robust, multivariate and regime-switching Bayesian models remain planned. The dashboard exposes the assumptions and limitations and does not convert posterior probabilities into automated trades.
