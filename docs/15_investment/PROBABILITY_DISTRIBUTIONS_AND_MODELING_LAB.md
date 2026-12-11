@@ -37,7 +37,7 @@ Each entry includes theory and SciPy documentation links. The evaluator returns 
 Distribution choice requires fit diagnostics, tail analysis, dependence assumptions, stationarity review, parameter uncertainty and out-of-sample validation.
 
 ## Mathematical modeling catalog
-The provided outline contains 20 named model entries (not 25):
+The provided outline names 20 mathematical model entries despite the heading stating 25. To meet the requested 25-model dashboard catalog, five complementary families are added and labeled as platform extensions:
 1. Linear equation models
 2. Nonlinear equation models
 3. Differential equation models (ordinary)
@@ -58,6 +58,11 @@ The provided outline contains 20 named model entries (not 25):
 18. Epidemic spread models
 19. Control theory models
 20. Fractal models
+21. Optimization models (platform extension)
+22. Integer and combinatorial programming (platform extension)
+23. Nonlinear programming (platform extension)
+24. Agent-based models (platform extension)
+25. Simulation models (platform extension)
 
 Investment links include stochastic price/rate processes, state-space/Kalman estimation, regime transitions, correlation/counterparty networks, market microstructure and constrained portfolio-control research. Other supplied models remain in the general mathematical reference catalog.
 
@@ -87,6 +92,7 @@ The provided outline contains 24 named entries (not 25):
 22. Bootstrapping
 23. Decision trees
 24. Random forests
+25. Multivariate analysis models
 
 Extensions include gradient boosting, support vector regression, copulas, EVT, regime switching, stochastic volatility, LSTM, GRU and Transformers.
 
