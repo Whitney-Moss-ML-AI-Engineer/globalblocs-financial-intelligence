@@ -51,6 +51,16 @@ function createWindow() {
 }
 
 ipcMain.handle("gb:health", async () => ({ online: await checkHealth() }));
+ipcMain.handle("gb:project", async (_event, payload) => {
+  const response = await fetch(new URL("/api/v1/expected-return/projection", api), { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) });
+  if (!response.ok) throw new Error("Projection service error");
+  return response.json();
+});
+ipcMain.handle("gb:daily-brief", async () => {
+  const response = await fetch(new URL("/api/v1/daily-brief", api));
+  if (!response.ok) throw new Error("Daily brief service error");
+  return response.json();
+});
 ipcMain.handle("gb:dashboard", async () => {
   const response = await fetch(new URL("/api/v1/dashboard", api));
   if (!response.ok) throw new Error("Local research service error");
