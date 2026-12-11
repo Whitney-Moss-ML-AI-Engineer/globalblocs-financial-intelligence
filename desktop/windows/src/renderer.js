@@ -56,3 +56,21 @@ async function evaluateDistribution(){
 }
 el("dist-run").addEventListener("click",evaluateDistribution);
 loadDistributionCatalog();
+
+function parseBayesReturns(){const s=el("bayes-returns").value.trim();return s?s.split(",").map(v=>Number(v.trim())):[];}
+async function runBayesianReturn(){
+ const out=el("bayes-result");out.textContent="Updating posterior…";
+ try{
+  const payload={observations:parseBayesReturns(),hurdle_return:Number(el("bayes-hurdle").value),prior_mu:Number(el("bayes-mu").value),prior_kappa:Number(el("bayes-kappa").value),prior_alpha:Number(el("bayes-alpha").value),prior_beta:Number(el("bayes-beta").value)};
+  const r=await window.globalblocs.bayesianReturn(payload);out.textContent=JSON.stringify(r,null,2);
+ }catch(e){out.textContent="Bayesian update failed. Provide at least two valid decimal returns and positive prior parameters.";}
+}
+async function runBayesianEvent(){
+ const out=el("event-result");out.textContent="Updating event posterior…";
+ try{
+  const payload={prior_alpha:Number(el("event-alpha").value),prior_beta:Number(el("event-beta").value),successes:Number(el("event-success").value),failures:Number(el("event-failure").value),threshold:Number(el("event-threshold").value)};
+  const r=await window.globalblocs.bayesianEvent(payload);out.textContent=JSON.stringify(r,null,2);
+ }catch(e){out.textContent="Event update failed. Check positive prior parameters, non-negative integer counts and threshold between zero and one.";}
+}
+el("bayes-run").addEventListener("click",runBayesianReturn);
+el("event-run").addEventListener("click",runBayesianEvent);
