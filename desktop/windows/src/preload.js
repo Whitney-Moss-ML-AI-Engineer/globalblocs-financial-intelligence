@@ -4,6 +4,8 @@ contextBridge.exposeInMainWorld("globalblocs", {
   dashboard: () => ipcRenderer.invoke("gb:dashboard"),
   project: (payload) => ipcRenderer.invoke("gb:project", payload),
   dailyBrief: () => ipcRenderer.invoke("gb:daily-brief"),
+  distributionCatalog: () => ipcRenderer.invoke("gb:distribution-catalog"),
+  evaluateDistribution: (payload) => ipcRenderer.invoke("gb:distribution-evaluate", payload),
   onBackendDown: (callback) => {
     if (typeof callback === "function") ipcRenderer.on("gb:backend-down", callback);
   }
