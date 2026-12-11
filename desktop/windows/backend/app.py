@@ -4,8 +4,9 @@ from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel, Field
 import uvicorn
 from risk import Position, analyze_concentration
+from expected_return import ReturnScenario, build_expected_return_projection
 
-app = FastAPI(title="GlobalBLOCS Investment Intelligence API", version="0.2.0")
+app = FastAPI(title="GlobalBLOCS Investment Intelligence API", version="0.3.0")
 
 class PositionInput(BaseModel):
     symbol: str = Field(min_length=1, max_length=16)
@@ -13,6 +14,23 @@ class PositionInput(BaseModel):
 
 class PortfolioInput(BaseModel):
     positions: List[PositionInput]
+
+class ScenarioInput(BaseModel):
+    name: str = Field(min_length=1, max_length=32)
+    annual_return: float = Field(gt=-1, le=5)
+    probability: float = Field(ge=0, le=1)
+
+class ProjectionInput(BaseModel):
+    initial_value: float = Field(default=0, ge=0)
+    contribution_amount: float = Field(default=5000, ge=0)
+    contributions_per_year: int = Field(default=4, ge=1, le=12)
+    contribution_years: int = Field(default=1, ge=0, le=50)
+    target_value: float = Field(default=75000, gt=0)
+    scenarios: List[ScenarioInput] = Field(default_factory=lambda: [
+        ScenarioInput(name="downside", annual_return=-0.10, probability=0.25),
+        ScenarioInput(name="base", annual_return=0.06, probability=0.50),
+        ScenarioInput(name="upside", annual_return=0.12, probability=0.25),
+    ])
 
 @app.get("/health")
 def health():
@@ -23,9 +41,31 @@ def dashboard():
     return {
         "active_models": 0,
         "portfolio_value_label": "Not connected",
-        "message": "The local research engine is running. Configure approved market-data sources before research workflows.",
+        "message": "Local research engine running. Configure approved market-data sources before investment research.",
         "data_status": "Brokerage integration is not configured; this application cannot place orders.",
-        "capabilities": ["source_registry", "research_rag", "risk_analytics"]
+        "capabilities": ["source_registry", "research_rag", "risk_analytics", "expected_return_projection", "daily_selection_inbox"]
+    }
+
+@app.post("/api/v1/expected-return/projection")
+def expected_return_projection(payload: ProjectionInput):
+    try:
+        scenarios = [ReturnScenario(s.name, s.annual_return, s.probability) for s in payload.scenarios]
+        return build_expected_return_projection(
+            initial_value=payload.initial_value, contribution_amount=payload.contribution_amount,
+            contributions_per_year=payload.contributions_per_year, contribution_years=payload.contribution_years,
+            target_value=payload.target_value, scenarios=scenarios)
+    except ValueError as exc:
+        raise HTTPException(status_code=422, detail=str(exc)) from exc
+
+@app.get("/api/v1/daily-brief")
+def daily_brief():
+    return {
+        "status": "market_data_not_connected", "generated_at": None, "opportunities": [],
+        "message": "No investment candidates are published until licensed market data, model validation and source timestamps are available.",
+        "asset_classes": ["equities_and_global_exchanges", "treasury_and_sovereign_debt",
+            "municipal_securities", "corporate_credit", "foreign_exchange", "money_markets",
+            "commodities", "derivatives_and_alternatives"],
+        "mobile_push": "not_configured"
     }
 
 @app.post("/api/v1/portfolio/concentration")
