@@ -49,3 +49,8 @@ Generate a daily digest only after fresh source data passes timestamp, coverage 
 4. Backtests and walk-forward reports for each supported universe.
 5. Mobile app and push infrastructure built and security-reviewed.
 6. Legal/compliance review before personalized recommendations are offered to third parties.
+
+## Probability distributions and model registry
+The Windows dashboard includes a SciPy probability distribution lab for 17 discrete and continuous distributions, with PMF/PDF, CDF and PPF evaluation, plus learning links. It also displays the supplied mathematical model catalog (20 named entries) and statistical model catalog (24 named entries). See PROBABILITY_DISTRIBUTIONS_AND_MODELING_LAB.md for model descriptions, investment applications, parameterization and validation requirements.
+
+API: GET /api/v1/probability-distributions/catalog and POST /api/v1/probability-distributions/evaluate.
