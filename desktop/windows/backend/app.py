@@ -5,8 +5,9 @@ from pydantic import BaseModel, Field
 import uvicorn
 from risk import Position, analyze_concentration
 from expected_return import ReturnScenario, build_expected_return_projection
+from probability_models import distribution_catalog, evaluate_distribution
 
-app = FastAPI(title="GlobalBLOCS Investment Intelligence API", version="0.3.0")
+app = FastAPI(title="GlobalBLOCS Investment Intelligence API", version="0.4.0")
 
 class PositionInput(BaseModel):
     symbol: str = Field(min_length=1, max_length=16)
@@ -32,6 +33,14 @@ class ProjectionInput(BaseModel):
         ScenarioInput(name="upside", annual_return=0.12, probability=0.25),
     ])
 
+class DistributionInput(BaseModel):
+    distribution: str = Field(min_length=1, max_length=32)
+    shape_args: List[float] = Field(default_factory=list, max_length=4)
+    loc: float = 0.0
+    scale: float = Field(default=1.0, gt=0)
+    x_values: List[float] = Field(default_factory=list, max_length=250)
+    probabilities: List[float] = Field(default_factory=list, max_length=250)
+
 @app.get("/health")
 def health():
     return {"status": "ok", "mode": "read-only"}
@@ -43,7 +52,8 @@ def dashboard():
         "portfolio_value_label": "Not connected",
         "message": "Local research engine running. Configure approved market-data sources before investment research.",
         "data_status": "Brokerage integration is not configured; this application cannot place orders.",
-        "capabilities": ["source_registry", "research_rag", "risk_analytics", "expected_return_projection", "daily_selection_inbox"]
+        "capabilities": ["source_registry", "research_rag", "risk_analytics", "expected_return_projection",
+            "daily_selection_inbox", "probability_distribution_lab", "mathematical_model_catalog", "statistical_model_catalog"]
     }
 
 @app.post("/api/v1/expected-return/projection")
@@ -54,6 +64,18 @@ def expected_return_projection(payload: ProjectionInput):
             initial_value=payload.initial_value, contribution_amount=payload.contribution_amount,
             contributions_per_year=payload.contributions_per_year, contribution_years=payload.contribution_years,
             target_value=payload.target_value, scenarios=scenarios)
+    except ValueError as exc:
+        raise HTTPException(status_code=422, detail=str(exc)) from exc
+
+@app.get("/api/v1/probability-distributions/catalog")
+def probability_distribution_catalog():
+    return distribution_catalog()
+
+@app.post("/api/v1/probability-distributions/evaluate")
+def probability_distribution_evaluate(payload: DistributionInput):
+    try:
+        return evaluate_distribution(payload.distribution, payload.shape_args, payload.loc,
+                                     payload.scale, payload.x_values, payload.probabilities)
     except ValueError as exc:
         raise HTTPException(status_code=422, detail=str(exc)) from exc
 
