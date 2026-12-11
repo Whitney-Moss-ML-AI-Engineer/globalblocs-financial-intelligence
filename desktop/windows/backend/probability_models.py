@@ -23,7 +23,12 @@ def evaluate_distribution(distribution, shape_args=None, loc=0.0, scale=1.0, x_v
     if any(v<0 or v>1 for v in probabilities):
         raise ValueError("PPF probabilities must be between zero and one.")
     meta = ALLOWED[distribution]
-    frozen = getattr(stats, meta["scipy"])(*shape_args, loc=loc, scale=scale)
+    if meta["kind"] == "discrete":
+        if scale != 1:
+            raise ValueError("SciPy discrete distributions support loc but not scale; use scale=1.")
+        frozen = getattr(stats, meta["scipy"])(*shape_args, loc=loc)
+    else:
+        frozen = getattr(stats, meta["scipy"])(*shape_args, loc=loc, scale=scale)
     density_name = "pmf" if meta["kind"] == "discrete" else "pdf"
     density = getattr(frozen, density_name)
     return {
