@@ -28,3 +28,31 @@ async function dailyBrief(){
 el("calculate").addEventListener("click",calculate);el("daily-refresh").addEventListener("click",dailyBrief);
 window.globalblocs.onBackendDown(()=>{el("connection").textContent="Engine unavailable";el("engine").textContent="Offline";});
 refresh();dailyBrief();calculate();
+const distNames={binom:"n, p",geom:"p",nbinom:"n, p",hypergeom:"M, n, N",randint:"low, high",poisson:"mu",beta:"a, b",cauchy:"none",expon:"none",gamma:"a",laplace:"none",gumbel_r:"none",logistic:"none",fisk:"c",lognorm:"s",gumbel_l:"none",triang:"c (mode fraction)"};
+function parseNumbers(id){const value=el(id).value.trim();return value?value.split(",").map(x=>Number(x.trim())):[];}
+async function loadDistributionCatalog(){
+ try{
+  const c=await window.globalblocs.distributionCatalog();
+  const select=el("dist-id");select.innerHTML="";
+  c.items.forEach(d=>{const o=document.createElement("option");o.value=d.id;o.textContent=d.name+" ("+d.kind+")";select.appendChild(o);});
+  const body=el("dist-catalog").querySelector("tbody");body.innerHTML="";
+  c.items.forEach(d=>{
+   const tr=document.createElement("tr");
+   const resources='<a href="'+d.theory+'" target="_blank" rel="noreferrer">Theory</a> <a href="'+d.python+'" target="_blank" rel="noreferrer">SciPy docs</a>';
+   [d.name,d.kind+" · "+d.scipy+" · "+d.shape,d.summary+" Use: "+d.use,resources].forEach((v,i)=>{const td=document.createElement("td");if(i===3)td.innerHTML=v;else td.textContent=v;tr.appendChild(td);});
+   body.appendChild(tr);
+  });
+  select.addEventListener("change",()=>{el("dist-shape").placeholder=distNames[select.value]||"shape parameters";el("dist-params").textContent="SciPy shape parameters: "+(distNames[select.value]||"none")+". Location defaults to 0; scale defaults to 1.";});
+  select.dispatchEvent(new Event("change"));
+ }catch(e){el("dist-params").textContent="Distribution catalog unavailable. Check backend status.";}
+}
+async function evaluateDistribution(){
+ const out=el("dist-result");out.textContent="Evaluating distribution…";
+ try{
+  const payload={distribution:el("dist-id").value,shape_args:parseNumbers("dist-shape"),loc:0,scale:1,x_values:parseNumbers("dist-x"),probabilities:parseNumbers("dist-p")};
+  const result=await window.globalblocs.evaluateDistribution(payload);
+  out.textContent=JSON.stringify(result,null,2);
+ }catch(e){out.textContent="Unable to evaluate. Check shape parameters, x values and quantile probabilities against the selected SciPy distribution.";}
+}
+el("dist-run").addEventListener("click",evaluateDistribution);
+loadDistributionCatalog();
